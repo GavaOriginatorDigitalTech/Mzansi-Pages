@@ -2,71 +2,94 @@
 
 **Tagline:** Your People. Your World. Your Pages.  
 **Brand direction:** Modern African technology  
-**Primary market:** South Africa, with international potential  
-**Initial audience policy:** 18+ for the first release
+**Initial market:** South Africa, with room to expand  
+**Current stage:** Static product preview; not a live social network
 
 ## Product purpose
 
-Mzansi-Pages brings social networking, interest-based communities and professional connections into one platform. Dating is a separate, optional adults-only experience and must not be mixed into general discovery.
+Mzansi-Pages is a community-first platform concept for discovering people, sharing ideas, joining interest-based communities and finding useful opportunities. The product should feel welcoming, practical and locally relevant without relying on stereotypes or visual clichés.
+
+## Product principles
+
+1. **People first:** Make it easy to find useful conversations and shared interests.
+2. **Useful by design:** Prioritise communities, learning, creativity and collaboration over engagement tricks.
+3. **Privacy by default:** Collect as little information as possible and explain why anything is needed.
+4. **Safety before scale:** Reporting, blocking, moderation and account security are launch requirements, not later polish.
+5. **Accessible to use:** Responsive layouts, readable contrast, keyboard access and clear language.
 
 ## Core product areas
 
-1. **Home:** Social feed, posts, reactions, comments and sharing.
+1. **Home:** Feed, text posts, reactions and comments.
 2. **Discover:** People, topics, communities and events.
-3. **Communities:** Public/private groups, members, discussions and moderation.
-4. **Connections:** Follow and connection relationships.
-5. **Messages:** Private and group conversations.
-6. **Dating & Relationships:** Separate 18+ experience, enabled only after reliable age assurance.
-7. **Opportunities:** Projects, collaboration, learning and organisation listings.
-8. **Notifications:** Account and community activity.
-9. **Profile:** Personal identity, interests, posts, skills and optional portfolio.
+3. **Communities:** Public/private spaces, membership, discussions and moderation.
+4. **Connections:** Follow and connection relationships with privacy controls.
+5. **Messages:** Private and group conversations, only after access controls and abuse handling are ready.
+6. **Opportunities:** Learning, collaboration, projects and organisation listings.
+7. **Notifications:** Account and community activity with user controls.
+8. **Profile:** Personal identity, interests, posts, skills and optional portfolio.
 
-## MVP scope
+Any future age-restricted product area must be separately scoped, legally reviewed and unavailable until reliable eligibility checks and safety controls are in place. It is not part of the current preview or MVP.
 
-- Registration and secure authentication
-- Date-of-birth eligibility check and age-assurance integration
-- User profiles and privacy controls
-- Create and view text posts
-- Reactions and comments
-- Follow/connection relationships
-- Create and join communities
-- Report, block and mute
-- Basic moderation and admin tools
+## MVP scope — proposed
 
-Messaging, video, advanced recommendations, opportunities marketplace and dating matching should follow only after the core product, privacy and safety systems are stable.
+- Secure registration, authentication and account recovery.
+- Defined audience and appropriate eligibility assurance.
+- Profiles with privacy settings and account deletion/export.
+- Create and view text posts.
+- Reactions and comments with rate limits.
+- Follow/connection relationships.
+- Create and join communities.
+- Report, block and mute.
+- Moderation queue, admin roles, appeals and audit trail.
+- Basic search with abuse and privacy protections.
 
-## Age and dating policy
+Defer private messaging, advanced recommendations, live streaming, media-heavy features and any age-restricted matching product until the core platform has passed privacy, safety and security reviews.
 
-- Initial release is designed for adults aged 18 and older.
-- Date-of-birth entry is an eligibility check, not proof of age.
-- Production access requires a suitable age-assurance method and server-side enforcement.
-- Dating must be restricted to verified adults aged 18+.
-- Dating profiles must be opt-in and separate from ordinary profiles.
-- No minor accounts may access, view or be recommended into dating.
-- Provide clear consent controls, blocking, reporting, moderation and privacy options.
-- Do not collect or retain identity-document data unless strictly necessary and legally reviewed; prefer a provider that returns a verification result or token.
+## Current preview status
+
+The current branch refresh provides:
+
+- Responsive desktop and mobile layout.
+- Home feed with clearly labelled sample content.
+- Browser-local demo text posts.
+- Temporary in-session likes.
+- Copy post text action.
+- Search across visible home-feed posts.
+- Product-area screens for discovery, communities, connections, messages, opportunities, notifications and profile.
+- Browser-local demo community joins.
+- PWA manifest, service worker and offline shell.
+- Preview privacy notice and draft community guidelines.
+
+The preview does **not** provide accounts, shared data, a backend, database, photo storage, comments, private messages, real notifications, full-text server search, reporting or moderation enforcement. Do not use it to collect real personal information.
 
 ## Visual identity
 
 - Midnight Navy: `#101D38`
-- Electric Blue: `#3286E8`
+- Electric Blue: `#2879D8`
 - African Gold: `#E7B84B`
-- Cloud White: `#F5F7FB`
-- Violet: `#805AD5`
+- Cloud White: `#F4F6FA`
+- Violet: `#7654C7`
 
-Use the geometric M monogram as the starting logo concept. Avoid visual clichés; use African inspiration through confident colour, thoughtful graphic details and inclusive photography rather than decorative stereotypes.
+Use the geometric M monogram as the starting logo concept. Use colour, typography, thoughtful graphic details and authentic local stories to create identity. Avoid stereotyped decoration and unlicensed imagery.
 
-## Technical direction
+## Technical direction — decision still required
 
-- Web: Next.js + TypeScript
-- Android: React Native + Expo
-- Backend: Supabase
-- Database: PostgreSQL
-- Media: Supabase Storage
-- Realtime: Supabase Realtime
-- Deployment: Vercel for web; Expo EAS for Android builds
+The current preview is plain HTML, CSS and JavaScript on GitHub Pages. GitHub Pages is static hosting; it does not provide secure accounts, server-side authorization or a database.
 
-## Core data entities
+Potential future architecture to evaluate:
+
+- Web application: Next.js + TypeScript, or another supported framework.
+- Backend and database: managed PostgreSQL service such as Supabase, subject to security and cost review.
+- Authentication: established provider with secure recovery and session management.
+- Media: private object storage with upload validation and access policies.
+- Deployment: a host that supports server-side application features.
+- Android: consider only after the web MVP is stable and validated.
+
+These are options, not services currently configured. Compare total cost, vendor lock-in, data location, backups, access controls and operational responsibility before choosing.
+
+## Data model to validate
+
+Potential entities:
 
 - profiles
 - connections
@@ -76,39 +99,50 @@ Use the geometric M monogram as the starting logo concept. Avoid visual clichés
 - reactions
 - communities
 - community_members
-- conversations
-- messages
 - notifications
 - opportunities
 - reports
 - blocks
-- age_verifications
-- dating_profiles
-- dating_preferences
-- dating_interactions
-- matches
+- moderation_actions
+- audit_events
+
+Do not build a messaging data model until the privacy, retention, reporting and access-control requirements are clear.
 
 ## Security and privacy requirements
 
-- Enforce authorization with server-side checks and PostgreSQL Row Level Security.
-- Never trust client-side checks as the only access control.
+- Enforce authorization on the server and database; never rely only on hidden buttons or browser-side checks.
+- Apply least-privilege access and database Row Level Security where supported.
 - Keep private profile fields private by default.
-- Add rate limits and anti-spam controls.
-- Provide account deletion and data export workflows.
-- Review POPIA obligations and other applicable laws before launch.
-- Establish moderation escalation, appeals and incident response procedures.
+- Validate and limit user input and uploads.
+- Add rate limits, spam controls and abuse detection.
+- Protect secrets; never commit API keys or credentials.
+- Provide account deletion and data export.
+- Define retention, backups, incident response and access logging.
+- Complete a POPIA assessment and obtain qualified legal/privacy advice before collecting personal information in South Africa.
+- Conduct security testing before opening registration.
+
+## Launch readiness checklist
+
+- [ ] Product scope and responsible operating entity confirmed.
+- [ ] Domain, hosting and deployment ownership confirmed.
+- [ ] Backend and authentication selected and configured.
+- [ ] Database permissions tested with separate user roles.
+- [ ] Privacy notice and terms reviewed by qualified advisers.
+- [ ] Reporting, blocking, moderation and appeals operational.
+- [ ] Account deletion and data export tested.
+- [ ] Accessibility and mobile testing completed.
+- [ ] Backups, monitoring and incident response documented.
+- [ ] Closed pilot completed before public launch.
 
 ## Success measures
 
-- Weekly active users
-- 7-day and 30-day retention
-- Meaningful connections per active user
-- Community participation
-- Posts and comments per active user
-- Report response time
-- Abuse reports per 1,000 active users
-- Registration completion and age-assurance failure rates
+Measure product usefulness and safety together:
 
-## Current implementation status
-
-The repository now contains an installable static PWA preview with offline app-shell caching and browser-local demo posts. It still does not connect to a backend, create real accounts, synchronize data between users or provide production account creation. Do not use it to collect real personal information.
+- Weekly active users and 7-/30-day retention.
+- Meaningful community participation.
+- Posts and comments per active user.
+- Community join-to-participation rate.
+- Report response time and unresolved report volume.
+- Abuse reports per 1,000 active users.
+- Account security incidents and recovery outcomes.
+- User feedback on privacy, accessibility and usefulness.
